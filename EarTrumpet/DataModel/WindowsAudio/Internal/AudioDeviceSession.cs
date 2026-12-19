@@ -61,6 +61,30 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
             }
         }
 
+        public float RawVolume => _volume;
+
+        public void SetRawVolume(float value)
+        {
+            value = value.Bound(0, 1f);
+            if (_volume != value)
+            {
+                try
+                {
+                    _volume = value;
+                    Guid dummy = Guid.Empty;
+                    _simpleVolume.SetMasterVolume(value, ref dummy);
+                }
+                catch (Exception ex) when (ex.Is(HRESULT.AUDCLNT_E_DEVICE_INVALIDATED))
+                {
+                    // Expected in some cases.
+                }
+                _dispatcher.BeginInvoke((Action)(() =>
+                {
+                    RaisePropertyChanged(nameof(Volume));
+                }));
+            }
+        }
+
         public bool IsMuted
         {
             get => _isMuted;

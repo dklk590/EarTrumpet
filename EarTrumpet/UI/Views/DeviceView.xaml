@@ -30,6 +30,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
                     <Border Height="{DynamicResource Mutable_DeviceTitleCellHeight}" Margin="{StaticResource WindowMargin}">
@@ -126,6 +127,56 @@
                                    Style="{StaticResource DeviceVolumeTextStyle}"
                                    Text="{Binding Device.Volume, Mode=OneWay}" />
                     </Grid>
+
+                    <StackPanel Grid.Row="2"
+                                Margin="{StaticResource WindowMargin}"
+                                Visibility="{Binding Device.LoudnessVisibility}">
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox VerticalAlignment="Center"
+                                      Content="{x:Static resx:Resources.LoudnessBalanceText}"
+                                      IsChecked="{Binding Device.LoudnessEnabled, Mode=TwoWay}"
+                                      ToolTipService.ToolTip="{x:Static resx:Resources.LoudnessBalanceToolTip}" />
+                            <TextBlock Margin="8,0,0,0"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding Device.LoudnessGainText, Mode=OneWay}" />
+                        </StackPanel>
+                        <WrapPanel Margin="0,4,0,8">
+                            <StackPanel Margin="0,0,8,0" Orientation="Horizontal">
+                                <TextBlock Margin="0,0,4,0"
+                                           VerticalAlignment="Center"
+                                           Text="{x:Static resx:Resources.LoudnessTargetText}" />
+                                <ComboBox Width="130"
+                                          SelectedIndex="{Binding Device.LoudnessTargetIndex, Mode=TwoWay}"
+                                          ToolTipService.ToolTip="{x:Static resx:Resources.LoudnessBalanceToolTip}">
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessTargetQuietText}" />
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessTargetStandardText}" />
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessTargetLoudText}" />
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,8,0" Orientation="Horizontal">
+                                <TextBlock Margin="0,0,4,0"
+                                           VerticalAlignment="Center"
+                                           Text="{x:Static resx:Resources.LoudnessStrengthText}" />
+                                <ComboBox Width="90" SelectedIndex="{Binding Device.LoudnessStrengthIndex, Mode=TwoWay}">
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessStrengthLightText}" />
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessStrengthMediumText}" />
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessStrengthStrongText}" />
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Margin="0,0,4,0"
+                                           VerticalAlignment="Center"
+                                           Text="{x:Static resx:Resources.LoudnessReserveText}" />
+                                <ComboBox Width="70"
+                                          SelectedIndex="{Binding Device.LoudnessReserveIndex, Mode=TwoWay}"
+                                          ToolTipService.ToolTip="{x:Static resx:Resources.LoudnessBalanceToolTip}">
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessReserve0Text}" />
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessReserve6Text}" />
+                                    <ComboBoxItem Content="{x:Static resx:Resources.LoudnessReserve12Text}" />
+                                </ComboBox>
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
                 </Grid>
             </Border>
         </ListViewItem>

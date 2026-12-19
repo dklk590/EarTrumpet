@@ -151,6 +151,10 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         public string Id => _id;
 
+        public IMMDevice RawDevice => _device;
+
+        public float RawVolume => _volume;
+
         public ObservableCollection<IAudioDeviceSession> Groups { get; }
 
         public string DisplayName => _displayName;

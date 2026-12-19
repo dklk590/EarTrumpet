@@ -10,6 +10,8 @@ namespace EarTrumpet.Interop.MMDeviceAPI
         public int bMuted;
         public float fMasterVolume;
         public uint nChannels;
-        public IntPtr afChannelVolumes;
+        // Native layout is float afChannelVolumes[1] inline (offset 28 on both
+        // x86 and x64); declaring IntPtr would shift the offset to 32 on x64.
+        public float afChannelVolumes;
     }
 }

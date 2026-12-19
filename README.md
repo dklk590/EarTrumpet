@@ -5,6 +5,59 @@
 ![EarTrumpet Screenshot](./Graphics/hero.gif)
 
 
+
+## Loudness balance (this fork)
+
+This fork adds **per-playback-device loudness balance**. Different videos, songs,
+and ads are mastered at very different loudness, so a fixed volume setting ends up
+too quiet for one item and too loud for the next. Loudness balance measures the
+**real loudness** of what is actually playing on each device (ITU-R BS.1770
+K-weighted LUFS, captured with WASAPI loopback) and slowly rides that device's
+session volumes toward a target based on **Spotify's loudness standard:
+-14 LUFS** (presets: Quiet -19 / Standard -14 / Loud -11 LUFS).
+
+How it works:
+
+* **Measured, not table-driven.** The correction is computed only from the measured
+  loudness of the current programme minus the gain already applied. There are no
+  per-platform or per-application offsets and no exemptions: content that already
+  measures at -14 LUFS is left alone, and loudness jumps inside one application
+  (next track, next video, an ad break) are corrected by the same continuous
+  measurement.
+* **Per device.** Each playback device has its own switch, target, strength
+  (Light/Medium/Strong), and reserve setting, persisted per device. Enable it in
+  the device card in the flyout/mixer; the current gain and measured programme
+  loudness are shown next to the switch.
+* **Reserve headroom.** Session volume cannot exceed 100%, so quiet content can
+  only be boosted if headroom is reserved first. With the default 12 dB reserve,
+  session volumes are lowered by that amount when you enable the feature - turn
+  the master volume up to compensate. Reserve can be set to 0/6/12 dB; with 0 dB
+  only loud content can be pulled down.
+* Changing a session or master volume yourself updates the baseline and pauses
+  the controller briefly instead of fighting you. Disabling the feature, removing
+  the device, or exiting EarTrumpet restores session volumes to your baselines.
+  System sounds are not ridden; other sessions (including communications apps)
+  are.
+
+Known limitations:
+
+* It reacts over a few seconds. The start of a sudden loud sound (an ad, an
+  explosion) can still be loud; this is a slow loudness AGC, **not a limiter**,
+  and it cannot compress a programme's internal dynamics or separate dialogue.
+* When several apps play at once it balances the total mix, not each app.
+* Exclusive-mode/ASIO apps and protected streams bypass loopback measurement and
+  are not controlled.
+* Whether loopback measurement includes the master (endpoint) volume depends on
+  the device/driver, so after changing master volume the controller pauses and
+  re-acquires; on some devices it may then partially offset master changes over
+  time. Session-volume feedback itself is always included in the measurement.
+* Target LUFS is digital-domain loudness, not sound pressure at your ear;
+  trim the target per device if your headphones/speakers differ in sensitivity.
+
+Portable Windows builds are produced by the `Loudness balance build` GitHub
+Actions workflow (zip artifact on push/dispatch, GitHub Release on
+`v*-loudness*` tags). The executable is unsigned.
+
 ## Awards
 
 2022 Winner of the [Microsoft Store Community Choice Awards](https://blogs.windows.com/windowsdeveloper/2022/05/27/announcing-the-microsoft-store-app-awards-winners/#:~:text=open%20platform%20category) (Open Platform)
@@ -36,6 +89,7 @@
 ## Features
 
 * Visualize audio with multi-channel aware peaking
+* Per-device loudness balance toward -14 LUFS (this fork)
 * Standalone volume mixer
 * Move apps between playback devices
 * Default playback device management

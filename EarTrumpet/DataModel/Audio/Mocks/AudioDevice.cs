@@ -1,6 +1,7 @@
 ﻿using EarTrumpet.DataModel.WindowsAudio;
 using EarTrumpet.DataModel.WindowsAudio.Internal;
 using EarTrumpet.Extensions;
+using EarTrumpet.Interop.MMDeviceAPI;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -72,6 +73,10 @@ namespace EarTrumpet.DataModel.Audio.Mocks
         public void AddFilter(Func<ObservableCollection<IAudioDeviceSession>, ObservableCollection<IAudioDeviceSession>> filter)
         {
         }
+
+        public IMMDevice RawDevice => null;
+
+        public float RawVolume => _volume;
 
         public void UpdatePeakValue()
         {

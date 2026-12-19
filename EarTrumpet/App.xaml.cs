@@ -1,3 +1,5 @@
+using EarTrumpet.DataModel.Loudness;
+using EarTrumpet.DataModel.Storage;
 using EarTrumpet.DataModel.WindowsAudio;
 using EarTrumpet.Diagnosis;
 using EarTrumpet.Extensibility;
@@ -17,6 +19,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace EarTrumpet
 {
@@ -80,6 +83,19 @@ namespace EarTrumpet
             ((UI.Themes.Manager)Resources["ThemeManager"]).Load();
 
             var deviceManager = WindowsAudioFactory.Create(AudioDeviceKind.Playback);
+
+            // Loudness balance: per-device measurement/AGC. Shutting it down
+            // restores session volumes to the user's baselines, so hook both
+            // normal exit and unhandled exceptions (best effort).
+            var loudnessService = new LoudnessBalanceService(
+                StorageFactory.GetSettings(), Dispatcher.CurrentDispatcher);
+            loudnessService.Attach(deviceManager);
+            Exit += (_, __) => loudnessService.Shutdown();
+            AppDomain.CurrentDomain.UnhandledException += (_, __) =>
+            {
+                try { loudnessService.Shutdown(); } catch (Exception) { }
+            };
+
             deviceManager.Loaded += (_, __) => CompleteStartup();
             CollectionViewModel = new DeviceCollectionViewModel(deviceManager, Settings);
 

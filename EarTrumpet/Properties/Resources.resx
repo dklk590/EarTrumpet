@@ -665,4 +665,46 @@ Open [https://eartrumpet.app/jmp/fixfonts] now?</value>
   <data name="SettingsUseLogarithmicVolume" xml:space="preserve">
     <value>Use logarithmic volume scale</value>
   </data>
+  <data name="LoudnessBalanceText" xml:space="preserve">
+    <value>Loudness balance</value>
+  </data>
+  <data name="LoudnessBalanceToolTip" xml:space="preserve">
+    <value>Automatically balance programme loudness toward the target (Spotify standard: -14 LUFS) by measuring the real loudness of what is playing on this device. Takes a few seconds to react, so the start of a sudden loud sound can still be loud. Session volumes are lowered by the reserve amount to leave room to boost quiet content, so turn the master volume up after enabling.</value>
+  </data>
+  <data name="LoudnessTargetText" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="LoudnessTargetQuietText" xml:space="preserve">
+    <value>Quiet (-19 LUFS)</value>
+  </data>
+  <data name="LoudnessTargetStandardText" xml:space="preserve">
+    <value>Standard (-14 LUFS)</value>
+  </data>
+  <data name="LoudnessTargetLoudText" xml:space="preserve">
+    <value>Loud (-11 LUFS)</value>
+  </data>
+  <data name="LoudnessStrengthText" xml:space="preserve">
+    <value>Strength</value>
+  </data>
+  <data name="LoudnessStrengthLightText" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="LoudnessStrengthMediumText" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="LoudnessStrengthStrongText" xml:space="preserve">
+    <value>Strong</value>
+  </data>
+  <data name="LoudnessReserveText" xml:space="preserve">
+    <value>Reserve</value>
+  </data>
+  <data name="LoudnessReserve0Text" xml:space="preserve">
+    <value>0 dB</value>
+  </data>
+  <data name="LoudnessReserve6Text" xml:space="preserve">
+    <value>6 dB</value>
+  </data>
+  <data name="LoudnessReserve12Text" xml:space="preserve">
+    <value>12 dB</value>
+  </data>
 </root>

@@ -1,4 +1,5 @@
 ﻿using EarTrumpet.DataModel.Audio;
+using EarTrumpet.DataModel.Loudness;
 using EarTrumpet.DataModel.WindowsAudio;
 using EarTrumpet.Extensions;
 using System;
@@ -6,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
+using System.Windows;
 
 namespace EarTrumpet.UI.ViewModels
 {
@@ -80,6 +82,10 @@ namespace EarTrumpet.UI.ViewModels
 
             _device.PropertyChanged += OnPropertyChanged;
             _device.Groups.CollectionChanged += OnCollectionChanged;
+            if (LoudnessBalanceService.Current != null)
+            {
+                LoudnessBalanceService.Current.DeviceStateChanged += OnLoudnessStateChanged;
+            }
 
             foreach (var session in _device.Groups)
             {
@@ -243,6 +249,123 @@ namespace EarTrumpet.UI.ViewModels
             {
                 Apps.Remove(app);
             }
+        }
+
+        // Loudness balance (per playback device; see LoudnessBalanceService).
+        private static readonly double[] s_loudnessTargets = { -19.0, -14.0, -11.0 };
+        private static readonly double[] s_loudnessStrengths = { 0.5, 0.8, 1.0 };
+        private static readonly double[] s_loudnessReserves = { 0.0, 6.0, 12.0 };
+
+        private bool IsPlaybackDevice =>
+            _device.Parent != null && _device.Parent.Kind == AudioDeviceKind.Playback.ToString();
+
+        public Visibility LoudnessVisibility =>
+            IsPlaybackDevice ? Visibility.Visible : Visibility.Collapsed;
+
+        public bool LoudnessEnabled
+        {
+            get => GetLoudnessSettings().Enabled;
+            set => UpdateLoudnessSettings(s => s.Enabled = value);
+        }
+
+        public int LoudnessTargetIndex
+        {
+            get => NearestIndex(s_loudnessTargets, GetLoudnessSettings().TargetLufs);
+            set
+            {
+                if (value >= 0 && value < s_loudnessTargets.Length)
+                {
+                    UpdateLoudnessSettings(s => s.TargetLufs = s_loudnessTargets[value]);
+                }
+            }
+        }
+
+        public int LoudnessStrengthIndex
+        {
+            get => NearestIndex(s_loudnessStrengths, GetLoudnessSettings().Strength);
+            set
+            {
+                if (value >= 0 && value < s_loudnessStrengths.Length)
+                {
+                    UpdateLoudnessSettings(s => s.Strength = s_loudnessStrengths[value]);
+                }
+            }
+        }
+
+        public int LoudnessReserveIndex
+        {
+            get => NearestIndex(s_loudnessReserves, GetLoudnessSettings().ReserveDb);
+            set
+            {
+                if (value >= 0 && value < s_loudnessReserves.Length)
+                {
+                    UpdateLoudnessSettings(s => s.ReserveDb = s_loudnessReserves[value]);
+                }
+            }
+        }
+
+        public string LoudnessGainText
+        {
+            get
+            {
+                var service = LoudnessBalanceService.Current;
+                if (service == null || !GetLoudnessSettings().Enabled)
+                {
+                    return string.Empty;
+                }
+                string status = service.StatusText(_device);
+                string gain = service.CurrentGainDb(_device).ToString("+0.0;-0.0;0.0") + " dB";
+                return string.IsNullOrEmpty(status) ? gain : gain + " (" + status + ")";
+            }
+        }
+
+        private LoudnessSettings GetLoudnessSettings()
+        {
+            // Bindings evaluate even when collapsed; never create a loudness
+            // engine for a recording device.
+            var service = LoudnessBalanceService.Current;
+            return service != null && IsPlaybackDevice
+                ? service.GetSettings(_device)
+                : new LoudnessSettings();
+        }
+
+        private void UpdateLoudnessSettings(Action<LoudnessSettings> update)
+        {
+            var service = LoudnessBalanceService.Current;
+            if (service == null || !IsPlaybackDevice)
+            {
+                return;
+            }
+            var settings = service.GetSettings(_device);
+            update(settings);
+            service.UpdateSettings(_device, settings);
+            RaisePropertyChanged(nameof(LoudnessEnabled));
+            RaisePropertyChanged(nameof(LoudnessTargetIndex));
+            RaisePropertyChanged(nameof(LoudnessStrengthIndex));
+            RaisePropertyChanged(nameof(LoudnessReserveIndex));
+            RaisePropertyChanged(nameof(LoudnessGainText));
+        }
+
+        private void OnLoudnessStateChanged(object sender, string deviceId)
+        {
+            if (deviceId == _device.Id)
+            {
+                RaisePropertyChanged(nameof(LoudnessGainText));
+                RaisePropertyChanged(nameof(LoudnessEnabled));
+            }
+        }
+
+        private static int NearestIndex(double[] values, double value)
+        {
+            int best = 0;
+            for (int i = 1; i < values.Length; i++)
+            {
+                if (Math.Abs(values[i] - value) < Math.Abs(values[best] - value))
+                {
+                    best = i;
+                }
+            }
+            return best;
         }
 
         public void MakeDefaultDevice() => _deviceManager.Default = _device;

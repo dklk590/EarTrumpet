@@ -77,6 +77,14 @@ namespace EarTrumpet.DataModel.Audio.Mocks
 
         public Guid GroupingParam => Guid.Empty;
 
+        public float RawVolume => _volume;
+
+        public void SetRawVolume(float value)
+        {
+            _volume = value;
+            RaisePropertyChanged(nameof(Volume));
+        }
+
         public AudioDeviceSession(IAudioDevice parent, string id, string displayName, string appId, string iconPath)
         {
             DisplayName = displayName;

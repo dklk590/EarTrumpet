@@ -179,7 +179,12 @@ namespace EarTrumpet.Interop
             [FieldOffset(0)]
             public RAWINPUTHEADER header;
 
+#if X64
+            // RAWINPUTHEADER is 24 bytes on x64 (two IntPtr fields).
+            [FieldOffset(24)]
+#else
             [FieldOffset(16)]
+#endif
             public RAWMOUSE mouse;
 
             // ...
@@ -296,7 +301,26 @@ namespace EarTrumpet.Interop
             GWL nIndex,
             int dwNewLong);
 #else
-#error [Get/Set]WindowLong not supported on 64-bit platforms
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, PreserveSig = true, EntryPoint = "GetWindowLongPtr")]
+        private static extern IntPtr GetWindowLongPtrNative(
+            IntPtr hWnd,
+            GWL nIndex);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, PreserveSig = true, EntryPoint = "SetWindowLongPtr")]
+        private static extern IntPtr SetWindowLongPtrNative(
+            IntPtr hWnd,
+            GWL nIndex,
+            IntPtr dwNewLong);
+
+        public static int GetWindowLong(IntPtr hWnd, GWL nIndex)
+        {
+            return (int)GetWindowLongPtrNative(hWnd, nIndex).ToInt64();
+        }
+
+        public static int SetWindowLong(IntPtr hWnd, GWL nIndex, int dwNewLong)
+        {
+            return (int)SetWindowLongPtrNative(hWnd, nIndex, new IntPtr(dwNewLong)).ToInt64();
+        }
 #endif
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
@@ -373,21 +397,21 @@ namespace EarTrumpet.Interop
         [DllImport("user32.dll", PreserveSig = true)]
         public static extern IntPtr SendMessage(IntPtr hWnd, int wMsg, IntPtr wParam, IntPtr lParam);
 
-        public delegate int HookProc(int nCode, IntPtr wParam, IntPtr lParam);
+        public delegate IntPtr HookProc(int nCode, IntPtr wParam, IntPtr lParam);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern int SetWindowsHookEx(
+        public static extern IntPtr SetWindowsHookEx(
             int idHook,
             HookProc lpfn,
             IntPtr hInstance,
             int threadId);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern bool UnhookWindowsHookEx(int idHook);
+        public static extern bool UnhookWindowsHookEx(IntPtr idHook);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern int CallNextHookEx(
-            int idHook,
+        public static extern IntPtr CallNextHookEx(
+            IntPtr idHook,
             int nCode,
             IntPtr wParam,
             IntPtr lParam);

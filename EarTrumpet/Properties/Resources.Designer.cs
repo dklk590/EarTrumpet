@@ -1449,6 +1449,132 @@ namespace EarTrumpet.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Loudness balance.
+        /// </summary>
+        public static string LoudnessBalanceText {
+            get {
+                return ResourceManager.GetString("LoudnessBalanceText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatically balance programme loudness toward the target (Spotify standard: -1.
+        /// </summary>
+        public static string LoudnessBalanceToolTip {
+            get {
+                return ResourceManager.GetString("LoudnessBalanceToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Target.
+        /// </summary>
+        public static string LoudnessTargetText {
+            get {
+                return ResourceManager.GetString("LoudnessTargetText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quiet (-19 LUFS).
+        /// </summary>
+        public static string LoudnessTargetQuietText {
+            get {
+                return ResourceManager.GetString("LoudnessTargetQuietText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard (-14 LUFS).
+        /// </summary>
+        public static string LoudnessTargetStandardText {
+            get {
+                return ResourceManager.GetString("LoudnessTargetStandardText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loud (-11 LUFS).
+        /// </summary>
+        public static string LoudnessTargetLoudText {
+            get {
+                return ResourceManager.GetString("LoudnessTargetLoudText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Strength.
+        /// </summary>
+        public static string LoudnessStrengthText {
+            get {
+                return ResourceManager.GetString("LoudnessStrengthText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string LoudnessStrengthLightText {
+            get {
+                return ResourceManager.GetString("LoudnessStrengthLightText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Medium.
+        /// </summary>
+        public static string LoudnessStrengthMediumText {
+            get {
+                return ResourceManager.GetString("LoudnessStrengthMediumText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Strong.
+        /// </summary>
+        public static string LoudnessStrengthStrongText {
+            get {
+                return ResourceManager.GetString("LoudnessStrengthStrongText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reserve.
+        /// </summary>
+        public static string LoudnessReserveText {
+            get {
+                return ResourceManager.GetString("LoudnessReserveText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 0 dB.
+        /// </summary>
+        public static string LoudnessReserve0Text {
+            get {
+                return ResourceManager.GetString("LoudnessReserve0Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 6 dB.
+        /// </summary>
+        public static string LoudnessReserve6Text {
+            get {
+                return ResourceManager.GetString("LoudnessReserve6Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 12 dB.
+        /// </summary>
+        public static string LoudnessReserve12Text {
+            get {
+                return ResourceManager.GetString("LoudnessReserve12Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use the scroll wheel to change volume while hovering over the EarTrumpet icon.
         /// </summary>
         public static string SettingsUseScrollWheelInTray {

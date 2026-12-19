@@ -109,6 +109,16 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         public ObservableCollection<IAudioDeviceSession> Children => _sessions;
 
+        public float RawVolume => _sessions.Count > 0 ? ((IAudioDeviceSessionInternal)_sessions[0]).RawVolume : 1;
+
+        public void SetRawVolume(float value)
+        {
+            foreach (var session in _sessions)
+            {
+                ((IAudioDeviceSessionInternal)session).SetRawVolume(value);
+            }
+        }
+
         public void Hide()
         {
             foreach (var session in _sessions.ToArray())
